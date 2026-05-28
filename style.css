@@ -1,0 +1,992 @@
+:root { /* 글로벌 CSS 변수를 정의하는 루트 선택기 시작 */
+  --bg-main: #0c0f17; /* 가상 데스크톱 화면의 기본 딥 다크 배경색 */
+  --win-bg: rgba(22, 28, 45, 0.65); /* 가상 윈도우 창의 반투명 아크릴 배경색 */
+  --win-border: rgba(255, 255, 255, 0.09); /* 글래스모피즘 외곽선을 위한 미세한 백색 테두리 */
+  --accent-primary: #60cdff; /* 활성화 및 포커스 상태를 강조할 시안(Cyan) 색상 */
+  --accent-hover: #0078d4; /* 마우스 호버 시 사용할 윈도우 블루 색상 */
+  --text-main: #f3f4f6; /* 본문 기본 텍스트에 사용될 밝은 그레이 */
+  --text-muted: #9ca3af; /* 비활성화되거나 덜 중요한 메타 텍스트용 그레이 */
+  --card-bg: rgba(30, 41, 59, 0.45); /* 알람 리스트 카드의 반투명 백그라운드 */
+  --card-hover: rgba(39, 51, 71, 0.6); /* 카드 위에 마우스를 올렸을 때 활성화되는 색상 */
+  --sidebar-bg: rgba(15, 23, 42, 0.5); /* 사이드 네비게이션용 반투명 어두운 배경 */
+  --modal-bg: rgba(15, 23, 42, 0.85); /* 팝업 모달창용 다크 아크릴 글래스 배경 */
+  --danger-color: #ff6b6b; /* 삭제 버튼 등에 사용할 경고/위험용 레드 계열 색상 */
+  --danger-hover: #fa5252; /* 삭제 버튼 마우스 호버 상태용 색상 */
+  --font-display: 'Outfit', sans-serif; /* 제목 및 시간 표시용 트렌디하고 둥근 형태의 폰트 */
+  --font-body: 'Inter', sans-serif; /* 가독성을 우선하는 본문/메타 정보용 폰트 */
+} /* 글로벌 CSS 변수 선택기 종료 */
+
+* { /* 기본 브라우저 내장 서식을 리셋하기 위한 전체 선택기 */
+  margin: 0; /* 모든 엘리먼트의 기본 마진(바깥 여백) 제거 */
+  padding: 0; /* 모든 엘리먼트의 기본 패딩(안쪽 여백) 제거 */
+  box-sizing: border-box; /* 패딩과 테두리를 너비 계산에 포함하는 박스 모델 설정 */
+  font-family: var(--font-body); /* 본문용 웹 폰트 기본 적용 */
+  color: var(--text-main); /* 모든 글자색을 테마 텍스트 기본색으로 지정 */
+  -webkit-font-smoothing: antialiased; /* macOS 및 렌더러 기반 폰트 외곽선 부드럽게 렌더링 */
+  -moz-osx-font-smoothing: grayscale; /* 파이어폭스 렌더러용 폰트 부드럽게 설정 */
+} /* 전체 리셋 선택기 종료 */
+
+body { /* 웹 페이지 최상위 바디 영역 설정 */
+  background: radial-gradient(circle at 50% 50%, #1e293b 0%, var(--bg-main) 100%); /* 중심에서 퍼지는 세련된 그라데이션 배경 */
+  min-height: 100vh; /* 화면 전체 높이를 차지하도록 최소 높이 고정 */
+  display: flex; /* 화면 중앙에 요소를 배치하기 위해 플렉스 레이아웃 활성화 */
+  justify-content: center; /* 가로 기준 중앙 정렬 */
+  align-items: center; /* 세로 기준 중앙 정렬 */
+  overflow: hidden; /* 페이지 전체 스크롤바가 생기지 않도록 차단 */
+  padding: 20px; /* 외부 모서리와의 거리를 위한 여백 추가 */
+} /* 바디 영역 설정 종료 */
+
+.window-container { /* 실제 앱을 데스크톱 소프트웨어처럼 감싸는 가상 윈도우 프레임 */
+  width: 100%; /* 부모 너비에 맞춤 */
+  max-width: 1000px; /* 최대 가로 크기를 제한하여 일관된 뷰 제공 */
+  height: 80vh; /* 화면 높이의 80%를 차지하는 윈도우 창 */
+  min-height: 550px; /* 창의 지나친 축소를 방지하기 위한 최소 높이 */
+  background: var(--win-bg); /* 변수로 정의된 반투명 아크릴 배경 지정 */
+  backdrop-filter: blur(25px); /* 배경에 블러 효과를 주는 Windows 11 Mica 느낌 구현 */
+  -webkit-backdrop-filter: blur(25px); /* 사파리 호환용 백드롭 블러 */
+  border: 1px solid var(--win-border); /* 미세한 광택을 표현하기 위한 상단 테두리 */
+  border-radius: 12px; /* 윈도우 창 모서리를 둥글게 가공 */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); /* 창 아래로 무거운 그림자 효과 */
+  display: flex; /* 헤더 및 컨텐츠 영역을 세로 및 가로 배치하기 위한 플렉스 박스 */
+  flex-direction: column; /* 영역들을 세로 방향으로 적재 */
+  overflow: hidden; /* 내부 모서리가 테두리 밖으로 나오지 않도록 캡슐화 */
+} /* 가상 윈도우 프레임 종료 */
+
+.title-bar { /* 최상단 타이틀 바 스타일링 */
+  height: 40px; /* 타이틀 바 높이 */
+  background: rgba(15, 23, 42, 0.4); /* 약간 더 어두운 헤더 전용 반투명 배경 */
+  display: flex; /* 좌측 로고/우측 제어버튼 양끝 정렬을 위한 플렉스 */
+  justify-content: space-between; /* 양 끝단으로 배치 */
+  align-items: center; /* 세로축 기준 중앙 정렬 */
+  padding: 0 16px; /* 좌우 여백 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* 윈도우 바디와의 구분을 위한 미세한 하단선 */
+  user-select: none; /* 타이틀바 글자 드래그 방지 */
+} /* 타이틀 바 종료 */
+
+.app-identity { /* 앱 로고와 이름 표시기 */
+  display: flex; /* 아이콘과 텍스트를 나란히 배치 */
+  align-items: center; /* 세로 중앙 정렬 */
+  gap: 8px; /* 둘 사이 간격 조정 */
+} /* 앱 로고 표시기 종료 */
+
+.app-icon { /* 로고 SVG 아이콘 색상 설정 */
+  color: var(--accent-primary); /* 강조 색상(시안)으로 시계 아이콘 채우기 */
+} /* 앱 로고 아이콘 설정 종료 */
+
+.app-title { /* 가상 타이틀바 프로그램 이름 텍스트 */
+  font-size: 12px; /* 윈도우 표준에 어울리는 작고 간결한 크기 */
+  font-weight: 500; /* 세미 볼드 두께 지정 */
+  color: var(--text-muted); /* 눈에 띄지 않게 흐릿하게 설정 */
+} /* 프로그램 이름 텍스트 종료 */
+
+.window-controls { /* 윈도우 우측 최소/최대/닫기 단추 모음 */
+  display: flex; /* 가로 방향 정렬 */
+  gap: 12px; /* 버튼 사이 빈 공간 */
+} /* 윈도우 제어 버튼 그룹 종료 */
+
+.win-btn { /* 공통 제어 버튼 형태 정의 */
+  width: 12px; /* 가로 넓이 */
+  height: 12px; /* 세로 높이 */
+  border-radius: 50%; /* 동그란 원형 버튼으로 가공 */
+  border: none; /* 기본 외곽선 완전 제거 */
+  cursor: pointer; /* 마우스 오버 시 손가락 포인터로 변환 */
+  transition: background 0.2s ease; /* 호버 시 색 변화 애니메이션 */
+} /* 공통 제어 버튼 종료 */
+
+.win-btn.minimize { /* 최소화 버튼 데코 */
+  background: #febc2e; /* 노란색 계열 */
+} /* 최소화 버튼 종료 */
+
+.win-btn.maximize { /* 최대화 버튼 데코 */
+  background: #28c840; /* 초록색 계열 */
+} /* 최대화 버튼 종료 */
+
+.win-btn.close { /* 닫기 버튼 데코 */
+  background: #ff5f56; /* 빨간색 계열 */
+} /* 닫기 버튼 종료 */
+
+.app-content { /* 사이드바와 메인 대시보드를 담는 윈도우 바디 */
+  flex: 1; /* 가용 세로 높이를 가득 채우도록 설정 */
+  display: flex; /* 가로로 배치하기 위한 플렉스 레이아웃 */
+  height: calc(100% - 40px); /* 전체에서 타이틀 바 높이 제외 */
+} /* 앱 본문 레이아웃 종료 */
+
+.sidebar { /* 탭 메뉴가 들어있는 사이드 네비게이션 */
+  width: 220px; /* 사이드바 가로 넓이 고정 */
+  background: var(--sidebar-bg); /* 반투명 다크 사이드 배경 적용 */
+  border-right: 1px solid rgba(255, 255, 255, 0.05); /* 메인 영역과의 경계선 */
+  padding: 24px 12px; /* 안쪽 여백 추가 */
+  display: flex; /* 메뉴 아이템들을 수직으로 쌓기 위한 플렉스 */
+  flex-direction: column; /* 수직 정렬 */
+  gap: 8px; /* 메뉴간 세로 공간 */
+} /* 사이드바 설정 종료 */
+
+.nav-item { /* 개별 메뉴 아이템 스타일 */
+  width: 100%; /* 부모 너비에 맞춤 */
+  display: flex; /* 아이콘과 라벨 가로 정렬 */
+  align-items: center; /* 세로 정렬 */
+  gap: 16px; /* 아이콘과 글씨 간격 */
+  padding: 12px 16px; /* 터치/클릭 영역 확장을 위한 여백 */
+  background: transparent; /* 평소에는 배경 투명 */
+  border: none; /* 보더 제거 */
+  border-radius: 8px; /* 둥근 모서리 적용 */
+  cursor: pointer; /* 포인터 커서 */
+  text-align: left; /* 텍스트 좌측 정렬 */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 부드러운 전환 효과 */
+  position: relative; /* 세로 활성 막대 지정을 위해 포지션 상대 설정 */
+} /* 메뉴 아이템 종료 */
+
+.nav-item:hover { /* 메뉴 아이템 마우스 호버 상태 */
+  background: rgba(255, 255, 255, 0.05); /* 약간 불투명한 윈도우 호버 배경 */
+} /* 메뉴 호버 종료 */
+
+.nav-item.active { /* 현재 활성화된 탭 버튼 */
+  background: rgba(255, 255, 255, 0.08); /* 더 선명하게 채워지는 활성 배경 */
+} /* 활성 메뉴 아이템 종료 */
+
+.nav-item.active::before { /* 활성화 메뉴 왼쪽 수직 강조 바 */
+  content: ''; /* 의사 요소 필수 선언 */
+  position: absolute; /* 절대 배치로 좌측 밀착 */
+  left: 0; /* 좌측 끝 정렬 */
+  top: 10px; /* 상단에서 이격 */
+  bottom: 10px; /* 하단에서 이격 */
+  width: 3px; /* 가로 두께 */
+  background-color: var(--accent-primary); /* 강조 색상 적용 */
+  border-radius: 1.5px; /* 끝부분 둥글게 마감 */
+} /* 수직 바 종료 */
+
+.nav-icon { /* 메뉴 버튼 내 SVG 아이콘 색 */
+  color: var(--text-muted); /* 기본 메타 그레이 */
+  transition: color 0.2s ease; /* 색 변화 스무스 트랜지션 */
+} /* 메뉴 아이콘 종료 */
+
+.nav-item.active .nav-icon { /* 활성화된 탭의 아이콘 색상 변경 */
+  color: var(--accent-primary); /* 아이콘 또한 강조 색으로 변함 */
+} /* 활성 메뉴 아이콘 종료 */
+
+.nav-label { /* 메뉴 텍스트 라벨 */
+  font-size: 14px; /* 표준 크기 */
+  font-weight: 500; /* 일반과 굵음 사이의 가독성 좋은 두께 */
+} /* 메뉴 라벨 종료 */
+
+.main-view { /* 핵심 기능 콘텐츠가 전환되어 그려지는 메인 보드 */
+  flex: 1; /* 나머지 가용 너비를 채움 */
+  display: flex; /* 상단 시계와 하단 탭 콘텐츠를 세로 적재하기 위한 플렉스 */
+  flex-direction: column; /* 세로 정렬 */
+  padding: 32px; /* 메인 뷰 내부 충분한 여백 확보 */
+  overflow-y: auto; /* 내용이 넘칠 시 윈도우 내부에만 스크롤바 허용 */
+  background: rgba(12, 15, 23, 0.1); /* 미카 효과 느낌 극대화를 위한 어둠 수준 조정 */
+} /* 메인 보드 종료 */
+
+.clock-banner { /* 상단 현재 실시간 시계 배너 */
+  margin-bottom: 32px; /* 탭 콘텐츠 영역과의 마진 확보 */
+  display: flex; /* 시간과 날짜를 나란히 혹은 수직 배치하기 위해 플렉스 선언 */
+  flex-direction: column; /* 수직 적재 */
+  gap: 4px; /* 시간과 날짜 사이 공간 */
+  position: relative; /* 조명 광원 효과 연출을 위해 포지션 상대 지정 */
+} /* 실시간 시계 배너 종료 */
+
+.current-time-display { /* 메인 실시간 디지털 시계 텍스트 */
+  font-family: var(--font-display); /* 둥근 폰트 적용 */
+  font-size: 48px; /* 크고 시인성 좋게 설정 */
+  font-weight: 700; /* 굵게 강조 */
+  letter-spacing: -1px; /* 글자 자간을 좁혀 고급스럽게 다듬기 */
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); /* 세련된 메탈릭 그라데이션 입히기 */
+  -webkit-background-clip: text; /* 텍스트 내부에만 그라데이션 배경 입히기 */
+  -webkit-text-fill-color: transparent; /* 배경색이 뚫려보이도록 투명 처리 */
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* 살짝 그림자 추가 */
+} /* 디지털 시계 텍스트 종료 */
+
+.current-date-display { /* 실시간 날짜 영역 */
+  font-size: 14px; /* 다소 차분한 텍스트 크기 */
+  color: var(--text-muted); /* 덜 부각되는 흐릿한 텍스트 색 */
+  font-weight: 400; /* 일반 두께 */
+} /* 날짜 영역 종료 */
+
+.tab-content { /* 개별 탭 페이지 콘텐츠 공통 */
+  display: none; /* 평소에는 완전히 보이지 않음 */
+  flex-direction: column; /* 수직 방향 배치 */
+  flex: 1; /* 영역 가득 채우기 */
+  animation: fadeIn 0.4s ease-out forwards; /* 탭 전환 시 매끄럽게 떠오르는 애니메이션 */
+} /* 탭 페이지 기본 설정 종료 */
+
+.tab-content.active { /* 현재 디스플레이 상태인 탭 */
+  display: flex; /* 브라우저에 플렉스로 렌더링 활성화 */
+} /* 활성 탭 설정 종료 */
+
+@keyframes fadeIn { /* 떠오르는 프레임 애니메이션 정의 */
+  from { /* 시작 상태 */
+    opacity: 0; /* 완전 투명 */
+    transform: translateY(12px); /* 약간 아래로 이격 */
+  } /* 시작 끝 */
+  to { /* 종료 상태 */
+    opacity: 1; /* 투명도 완전 해제 */
+    transform: translateY(0); /* 원위치로 슬라이딩 완료 */
+  } /* 종료 끝 */
+} /* 애니메이션 정의 종료 */
+
+.tab-header { /* 각 기능 화면 최상단 타이틀+단추 헤더 */
+  display: flex; /* 한 행에 정렬 */
+  justify-content: space-between; /* 양 끝단 배치 */
+  align-items: center; /* 세로 정렬 */
+  margin-bottom: 24px; /* 아래 카드들과의 공간 */
+} /* 탭 헤더 종료 */
+
+.tab-title { /* 각 탭 제목 폰트 */
+  font-family: var(--font-display); /* 폰트 매칭 */
+  font-size: 22px; /* 눈에 띄는 제목 크기 */
+  font-weight: 600; /* 진하게 */
+} /* 탭 제목 종료 */
+
+.action-btn { /* 알람 추가 버튼과 같은 액션 단추 */
+  display: flex; /* 아이콘과 문구의 나열 */
+  align-items: center; /* 세로 정렬 */
+  gap: 8px; /* 내부 공간 */
+  padding: 8px 16px; /* 클릭 공간 */
+  background: rgba(255, 255, 255, 0.08); /* 윈도우 스타일의 반투명 무채색 버튼 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 미세한 외곽선 */
+  border-radius: 6px; /* 모서리 코너 가공 */
+  cursor: pointer; /* 마우스 손가락 포인터 */
+  transition: all 0.2s ease; /* 호버 애니메이션 */
+} /* 액션 단추 종료 */
+
+.action-btn:hover { /* 액션 단추 호버 */
+  background: rgba(255, 255, 255, 0.15); /* 더 밝은 아크릴 */
+  border-color: rgba(255, 255, 255, 0.2); /* 외곽선 강화 */
+  transform: translateY(-1px); /* 살짝 떠오르는 느낌 */
+} /* 액션 단추 호버 종료 */
+
+.alarms-list { /* 알람 리스트의 스크롤 컨테이너 */
+  display: flex; /* 수직 적재 */
+  flex-direction: column; /* 방향 세로 */
+  gap: 16px; /* 카드간 세로 간격 */
+  padding-bottom: 20px; /* 하단 삐쳐나옴 방지 여백 */
+} /* 알람 리스트 종료 */
+
+.alarm-card { /* 개별 알람 컴포넌트 유리 카드 */
+  background: var(--card-bg); /* 유리용 반투명 배경 */
+  border: 1px solid var(--win-border); /* 미세 테두리 */
+  border-radius: 12px; /* 라운드 */
+  padding: 20px 24px; /* 넓은 여백 제공 */
+  display: flex; /* 내용과 온오프 스위치의 좌우 정렬 */
+  justify-content: space-between; /* 양 끝 배치 */
+  align-items: center; /* 세로축 정합 */
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* 전환 모션 */
+} /* 알람 카드 종료 */
+
+.alarm-card:hover { /* 카드 호버 시 배경 강조 및 리프트 */
+  background: var(--card-hover); /* 호버색으로 덮어씀 */
+  transform: translateY(-2px); /* 약간 떠오르기 */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); /* 그림자 짙게 생성 */
+  border-color: rgba(255, 255, 255, 0.15); /* 윤곽을 더욱 명확하게 */
+} /* 알람 카드 호버 종료 */
+
+.alarm-card.disabled { /* 비활성화된 알람 스타일 */
+  opacity: 0.55; /* 투명도를 주어 비활성화 인지 유도 */
+} /* 비활성 알람 종료 */
+
+.alarm-info { /* 알람 시간 및 명칭 텍스트 컨테이너 */
+  display: flex; /* 요소를 세로로 줄 정렬 */
+  flex-direction: column; /* 세로 정렬 */
+  gap: 4px; /* 요소 틈새 */
+} /* 알람 텍스트 공간 종료 */
+
+.alarm-time-row { /* 알람 시각 및 오전/오후 정렬 */
+  display: flex; /* 가로 배치 */
+  align-items: baseline; /* 글꼴 아래 기준선 일치 */
+  gap: 8px; /* 이격 */
+} /* 알람 시각 가로줄 종료 */
+
+.alarm-card-time { /* 알람 메인 시각 글꼴 */
+  font-family: var(--font-display); /* 특수 폰트 적용 */
+  font-size: 32px; /* 큼직한 알람 시간 */
+  font-weight: 700; /* 진하게 */
+} /* 카드 알람시간 종료 */
+
+.alarm-card-ampm { /* 오전/오후 표시 */
+  font-size: 14px; /* 표준보다 작게 */
+  font-weight: 500; /* 살짝 두껍게 */
+  color: var(--text-muted); /* 채도 낮게 */
+} /* 오전/오후 종료 */
+
+.alarm-details-row { /* 알람 명칭 및 요일 요약 영역 */
+  font-size: 13px; /* 세부 스펙용 작은 글꼴 */
+  color: var(--text-muted); /* 흐릿하게 처리 */
+  display: flex; /* 항목 간 간격을 벌리기 위한 플렉스 */
+  gap: 12px; /* 항목 간 거리 */
+} /* 상세 행 종료 */
+
+.alarm-days-summary { /* 요일 표시 */
+  color: var(--accent-primary); /* 요일 반복은 강조색으로 부각시킴 */
+} /* 요일 표시 종료 */
+
+.alarm-controls { /* 카드 우측 활성화 스위치 및 삭제 버튼 */
+  display: flex; /* 가로 정렬 */
+  align-items: center; /* 세로 중앙 정렬 */
+  gap: 20px; /* 구성원 간 여백 */
+} /* 카드 컨트롤 종료 */
+
+.switch { /* 토글 스위치 껍데기 라벨 */
+  position: relative; /* 내부에 절대 좌표 이동 단추 배치를 위한 설정 */
+  display: inline-block; /* 인라인 블록화 */
+  width: 48px; /* 스위치 가로 크기 */
+  height: 24px; /* 스위치 세로 크기 */
+} /* 토글 스위치 종료 */
+
+.switch input { /* 체크박스 인풋 숨기기 */
+  opacity: 0; /* 투명하게 */
+  width: 0; /* 크기 제거 */
+  height: 0; /* 크기 제거 */
+} /* 인풋 숨김 종료 */
+
+.slider { /* 토글 슬라이더의 백그라운드 레일 */
+  position: absolute; /* 스위치 크기에 꽉 채우기 위해 앱솔루트 */
+  cursor: pointer; /* 포인터 */
+  top: 0; /* 상단 고정 */
+  left: 0; /* 좌측 고정 */
+  right: 0; /* 우측 고정 */
+  bottom: 0; /* 하단 고정 */
+  background-color: rgba(255, 255, 255, 0.15); /* 기본 오프(Off)일 때 불투명 레일 */
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1); /* 스무스 모션 */
+  border-radius: 24px; /* 둥글게 환형 파이프 가공 */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* 경계선 */
+} /* 슬라이더 레일 종료 */
+
+.slider:before { /* 실제로 움직이는 하얀색 내부 스위치 볼 */
+  position: absolute; /* 움직일 수 있게 앱솔루트 */
+  content: ""; /* 비움 */
+  height: 16px; /* 볼의 세로 */
+  width: 16px; /* 볼의 가로 */
+  left: 3px; /* 좌측 내부 이격 */
+  bottom: 3px; /* 하단 내부 이격 */
+  background-color: white; /* 순백색 원형 볼 */
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1); /* 공의 움직임 가속도 곡선 */
+  border-radius: 50%; /* 완전 둥글게 */
+} /* 스위치 볼 종료 */
+
+input:checked + .slider { /* 체크박스가 온(On)으로 켜질 때의 레일 */
+  background-color: var(--accent-primary); /* 강조색(시안)으로 변경 */
+} /* 활성 레일 종료 */
+
+input:checked + .slider:before { /* 체크가 온으로 켜질 때 볼의 위치 이동 */
+  transform: translateX(24px); /* 오른쪽으로 24픽셀 슬라이딩 */
+} /* 활성 볼 이동 종료 */
+
+.delete-alarm-btn { /* 알람 삭제 단추 */
+  background: transparent; /* 투명 */
+  border: none; /* 보더 없음 */
+  cursor: pointer; /* 포인터 */
+  padding: 6px; /* 히트 영역 보장 */
+  border-radius: 4px; /* 모서리 */
+  color: var(--text-muted); /* 눈에 띄지 않는 회색 */
+  transition: all 0.2s ease; /* 전환 효과 */
+  display: flex; /* 내부 휴지통 아이콘 중앙 정렬 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+} /* 삭제 버튼 종료 */
+
+.delete-alarm-btn:hover { /* 휴지통 호버 상태 */
+  color: var(--danger-color); /* 위험 레드 색상으로 경고 */
+  background: rgba(255, 107, 107, 0.1); /* 미세한 붉은 투명 배경 제공 */
+} /* 휴지통 호버 종료 */
+
+.timer-container { /* 타이머 내부 전반 정렬 */
+  display: flex; /* 수직 적재 */
+  flex-direction: column; /* 세로 정렬 */
+  align-items: center; /* 가로 중앙 정렬 */
+  gap: 32px; /* 간격 */
+  margin: auto 0; /* 메인 공간 상하 중앙에 위치 */
+} /* 타이머 컨테이너 종료 */
+
+.timer-circle-wrapper { /* 원형 타이머 링 래퍼 */
+  position: relative; /* 내부에 텍스트 시간 겹침 오버레이 배치를 위해 상대 좌표 설정 */
+  width: 200px; /* 지름 */
+  height: 200px; /* 지름 */
+} /* 타이머 링 래퍼 종료 */
+
+.timer-svg { /* 프로그레스 서클 SVG */
+  width: 100%; /* 부모에 꽉 참 */
+  height: 100%; /* 부모에 꽉 참 */
+  transform: rotate(-90deg); /* 원의 시작점을 12시 방향(상단)으로 90도 회전 */
+} /* 타이머 SVG 종료 */
+
+.timer-circle-bg { /* 타이머 서클 배경 라인 */
+  fill: none; /* 안쪽 채우지 않음 */
+  stroke: rgba(255, 255, 255, 0.05); /* 옅은 그레이 라인 */
+  stroke-width: 6; /* 굵기 */
+} /* 배경 서클 라인 종료 */
+
+.timer-circle-progress { /* 진행률에 따라 점차 회전 축소/확장될 앞쪽 라인 */
+  fill: none; /* 채움 안함 */
+  stroke: var(--accent-primary); /* 강조색 */
+  stroke-width: 6; /* 동일한 굵기 */
+  stroke-linecap: round; /* 선의 끝을 둥글게 다듬기 */
+  stroke-dasharray: 565.48; /* 원의 전체 둘레 크기 (2 * PI * r = 2 * 3.14159 * 90) */
+  stroke-dashoffset: 0; /* 처음에는 빈 곳 없이 꽉 찬 선 */
+  transition: stroke-dashoffset 0.1s linear; /* 리니어 타이밍 함수를 주어 매초 부드럽게 감소 */
+} /* 프로그레스 서클 라인 종료 */
+
+.timer-display-overlay { /* 원 정중앙 텍스트 배치 및 입력 박스 공간 */
+  position: absolute; /* 절대 좌표 */
+  top: 0; /* 상단 끝 */
+  left: 0; /* 좌측 끝 */
+  width: 100%; /* 완전 충족 */
+  height: 100%; /* 완전 충족 */
+  display: flex; /* 상하좌우 완전 중앙 정렬 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+} /* 텍스트 오버레이 종료 */
+
+.timer-input-group { /* 세 개 입력 필드의 레이아웃 */
+  display: flex; /* 가로 나열 */
+  align-items: center; /* 세로 정렬 */
+  gap: 4px; /* 틈새 */
+} /* 입력 그룹 종료 */
+
+.input-spinner-box { /* 개별 시/분/초 스피너 박스 */
+  display: flex; /* 인풋과 단위를 수직으로 배열 */
+  flex-direction: column; /* 세로 정렬 */
+  align-items: center; /* 중앙 정렬 */
+} /* 스피너 박스 종료 */
+
+.input-spinner-box input[type="number"] { /* 숫자 타이머 입력창 */
+  width: 48px; /* 크기 규격 */
+  height: 40px; /* 높이 규격 */
+  background: rgba(255, 255, 255, 0.06); /* 반투명 다크 입력필드 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 테두리 */
+  border-radius: 6px; /* 코너 */
+  text-align: center; /* 중앙 정렬 */
+  font-family: var(--font-display); /* 둥근 폰트 */
+  font-size: 20px; /* 텍스트 크기 */
+  font-weight: 600; /* 진함 */
+} /* 숫자 타이머 입력창 종료 */
+
+.input-spinner-box input[type="number"]:focus { /* 인풋 포커스 상태 */
+  outline: none; /* 기본 아웃라인 안 보임 */
+  border-color: var(--accent-primary); /* 테두리를 강조색으로 바꿈 */
+  background: rgba(255, 255, 255, 0.1); /* 조금 더 밝게 피드백 */
+} /* 인풋 포커스 종료 */
+
+.input-spinner-box input::-webkit-outer-spin-button, /* 스피너 기본 화살표 제거 (크롬 등) */
+.input-spinner-box input::-webkit-inner-spin-button { /* 안쪽 화살표 */
+  -webkit-appearance: none; /* 보임새 초기화 */
+  margin: 0; /* 여백 무효화 */
+} /* 웹킷 화살표 제거 종료 */
+
+.spinner-label { /* 시/분/초 하단 꼬리표 라벨 */
+  font-size: 10px; /* 작게 */
+  color: var(--text-muted); /* 메타 그레이 */
+  margin-top: 4px; /* 탑 마진 */
+  font-weight: 500; /* 세미 볼드 */
+} /* 꼬리표 라벨 종료 */
+
+.time-colon { /* 숫자 입력단 사이의 콜론 문자 */
+  font-size: 22px; /* 인풋 시각과 균형을 맞춘 크기 */
+  font-weight: 600; /* 진하게 */
+  color: var(--text-muted); /* 차분한 컬러 */
+  margin-bottom: 16px; /* 하단 라벨이 내려간 만큼 밸런스를 맞추기 위해 마진 적용 */
+} /* 콜론 기호 스타일 종료 */
+
+.timer-text-display { /* 작동 중 나타나는 숫자 진행 텍스트 */
+  font-family: var(--font-display); /* 디스플레이 전용 폰트 */
+  font-size: 36px; /* 크게 표현 */
+  font-weight: 700; /* 진하게 */
+  letter-spacing: -0.5px; /* 조밀하게 */
+} /* 진행 텍스트 종료 */
+
+.control-btn-group { /* 하단 동작 실행 단추들의 그룹 */
+  display: flex; /* 가로 배치 */
+  gap: 16px; /* 버튼 사이 폭 */
+} /* 버튼 그룹 종료 */
+
+.control-btn { /* 기본 제어 단추 표준 */
+  padding: 10px 24px; /* 큼직한 타격 패딩 */
+  border-radius: 6px; /* 코너 */
+  font-size: 14px; /* 폰트 */
+  font-weight: 600; /* 진함 */
+  cursor: pointer; /* 포인터 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 미세 테두리 */
+  background: rgba(255, 255, 255, 0.05); /* 기본 투명 버튼 */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 전환 */
+  min-width: 90px; /* 일관적인 크기를 유지하도록 최소 크기 확보 */
+} /* 제어 단추 표준 종료 */
+
+.control-btn:hover { /* 기본 버튼 호버 */
+  background: rgba(255, 255, 255, 0.12); /* 밝아짐 */
+} /* 기본 버튼 호버 종료 */
+
+.control-btn:disabled { /* 버튼 비활성화 상태 */
+  opacity: 0.35; /* 흐려지게 */
+  cursor: not-allowed; /* 진입불가 커서 모양 */
+  transform: none !important; /* 모션 정지 */
+} /* 비활성화 단추 종료 */
+
+.control-btn.primary { /* 파란색 핵심 메인 단추 */
+  background: var(--accent-primary); /* 강조 시안 배경색 */
+  border-color: transparent; /* 경계선 제거 */
+  color: #0b0e14; /* 어두운 글씨로 눈에 띄게 대조 */
+} /* 핵심 메인 단추 종료 */
+
+.control-btn.primary:hover { /* 핵심 단추 호버 */
+  background: #7adeff; /* 더욱 밝고 선명한 하늘색 */
+  transform: scale(1.03); /* 약간 커지는 애니메이션 피드백 */
+  box-shadow: 0 4px 15px rgba(96, 205, 255, 0.35); /* 빛 번짐 연출 */
+} /* 핵심 단추 호버 종료 */
+
+.control-btn.secondary { /* 일시 정지용 주황/황색 버튼 */
+  background: rgba(254, 188, 46, 0.15); /* 옐로우 투명 */
+  border-color: rgba(254, 188, 46, 0.3); /* 외곽 */
+  color: #febc2e; /* 노란색 폰트 */
+} /* 일시 정지 버튼 종료 */
+
+.control-btn.secondary:hover { /* 일시정지 호버 */
+  background: rgba(254, 188, 46, 0.25); /* 더 불투명하게 */
+} /* 일시정지 호버 종료 */
+
+.stopwatch-container { /* 스톱워치 탭 공간 정렬 */
+  display: flex; /* 수직 정렬 */
+  flex-direction: column; /* 수직 */
+  align-items: center; /* 가로 중앙 */
+  gap: 24px; /* 내부 틈 */
+  flex: 1; /* 확장 */
+} /* 스톱워치 영역 종료 */
+
+.stopwatch-time-wrapper { /* 스톱워치 메인 디스플레이 박스 */
+  padding: 24px; /* 패딩 */
+  margin-top: 10px; /* 이격 */
+} /* 디스플레이 박스 종료 */
+
+.stopwatch-main-time { /* 초시계 대형 숫자 */
+  font-family: var(--font-display); /* 디스플레이 폰트 */
+  font-size: 64px; /* 압도적인 크기 */
+  font-weight: 800; /* 매우 굵게 */
+  letter-spacing: -1.5px; /* 타이포그래피 */
+  font-variant-numeric: tabular-nums; /* 숫자 자폭을 고정시켜 숫자가 증가할 때 텍스트가 좌우로 흔들리는 현상(jitter) 방지 */
+} /* 대형 숫자 종료 */
+
+.laps-container { /* 랩 목록 박스 */
+  width: 100%; /* 부모 전체 폭 */
+  max-width: 480px; /* 너비 조절 */
+  max-height: 220px; /* 최대 세로 공간 고정 */
+  overflow-y: auto; /* 내용이 넘칠 때에만 내부 세로 스크롤바 제공 */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* 외곽 테두리 */
+  border-radius: 8px; /* 모서리 코너 */
+  background: rgba(15, 23, 42, 0.3); /* 은은하고 투명한 내부 배경 */
+} /* 랩 목록 박스 종료 */
+
+.laps-table { /* 랩타임 표 레이아웃 */
+  width: 100%; /* 전체 폭 */
+  border-collapse: collapse; /* 선 겹침 합치기 */
+  font-size: 13px; /* 세부 리스트용 텍스트 크기 */
+} /* 랩타임 표 종료 */
+
+.laps-table th, /* 테이블 제목 셀 */
+.laps-table td { /* 테이블 데이터 셀 */
+  padding: 10px 16px; /* 셀 안의 여백 */
+  text-align: left; /* 좌 정렬 */
+} /* 테이블 공통 셀 종료 */
+
+.laps-table th { /* 테이블 헤더 영역 스타일 */
+  background: rgba(15, 23, 42, 0.6); /* 더 어두운 헤더 전용 투명도 */
+  color: var(--text-muted); /* 흐린 색상 */
+  font-weight: 500; /* 표준보다 살짝 진함 */
+  position: sticky; /* 테이블 내용 스크롤 시 헤더가 상단에 달라붙도록 밀착 고정 */
+  top: 0; /* 최상위 밀착 */
+  z-index: 1; /* 레이어 순위 올리기 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* 하단 경계선 */
+} /* 테이블 헤더 종료 */
+
+.laps-table tbody tr { /* 랩 기록 한 행 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03); /* 구분 격자선 */
+  transition: background 0.15s ease; /* 전환 효과 */
+} /* 랩 기록 한 행 종료 */
+
+.laps-table tbody tr:hover { /* 랩 기록 한 행에 호버 상태 */
+  background: rgba(255, 255, 255, 0.03); /* 약간의 미세 호버 컬러 제공 */
+} /* 랩 행 호버 종료 */
+
+.laps-table tbody tr:first-child { /* 가장 최근 랩(첫 행) 강조 데코 */
+  color: var(--accent-primary); /* 시안 색상으로 하이라이팅 */
+} /* 첫 행 강조 종료 */
+
+.laps-table tbody tr:first-child td { /* 첫 행의 셀들 */
+  font-weight: 600; /* 진하게 강조 */
+  color: var(--accent-primary); /* 강조색 그대로 전달 */
+} /* 첫 행 셀 종료 */
+
+.modal-overlay { /* 팝업 다이얼로그 외부 화면 차단 막 */
+  position: fixed; /* 뷰포트에 완전 밀착 고정 */
+  top: 0; /* 최상단 */
+  left: 0; /* 최좌측 */
+  width: 100vw; /* 전체 너비 */
+  height: 100vh; /* 전체 높이 */
+  background: rgba(5, 7, 12, 0.6); /* 무겁게 내리앉는 투명 차단막 */
+  backdrop-filter: blur(12px); /* 백드롭 블러 */
+  -webkit-backdrop-filter: blur(12px); /* 호환용 */
+  z-index: 100; /* 일반 윈도우 레이어 위에 덮어쓰기 위해 순위 상승 */
+  display: flex; /* 내부 모달 카드를 완전 중앙에 위치하기 위해 플렉스 활성화 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+  opacity: 0; /* 기본적으로 투명도 제로 */
+  pointer-events: none; /* 클릭 및 터치 이벤트 통과 (안 켜진 상태) */
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* 페이드 인아웃 트랜지션 */
+} /* 외부 차단막 종료 */
+
+.modal-overlay.open { /* 모달이 화면에 열려 활성화된 상태 */
+  opacity: 1; /* 투명성 해제 */
+  pointer-events: auto; /* 상호작용 클릭 복구 */
+} /* 활성 오버레이 종료 */
+
+.modal-card { /* 팝업 모달 몸체 카드 */
+  width: 90%; /* 화면 폭 90% */
+  max-width: 440px; /* 지나친 확장을 막는 한계 폭 */
+  background: var(--modal-bg); /* 다크 모달 전용 배경 */
+  border: 1px solid rgba(255, 255, 255, 0.12); /* 튼튼하고 고급스러운 외곽선 */
+  border-radius: 16px; /* 코너 곡률 */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); /* 중후하고 넓게 펼쳐지는 입체적 그림자 */
+  overflow: hidden; /* 모서리가 넘치지 않게 클리핑 */
+  transform: scale(0.9) translateY(20px); /* 등장 전 축소 및 아래로 이격된 대기 상태 */
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* 통통 튀는 스프링 탄력 효과의 등장 애니메이션 */
+} /* 모달 카드 종료 */
+
+.modal-overlay.open .modal-card { /* 모달이 켜지면서 카드 크기 복구 모션 */
+  transform: scale(1) translateY(0); /* 1대1 스케일 및 제자리 이동 완료 */
+} /* 활성 카드 모션 종료 */
+
+.modal-header { /* 모달 상단 정보 제목 표시줄 */
+  padding: 20px 24px; /* 여백 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* 하단 가로선 */
+  display: flex; /* 좌 타이틀 우 닫기버튼의 양끝 배열 */
+  justify-content: space-between; /* 양 끝 */
+  align-items: center; /* 세로 */
+} /* 모달 헤더 종료 */
+
+.modal-header h3 { /* 타이틀 폰트 */
+  font-family: var(--font-display); /* Outfit */
+  font-size: 18px; /* 크기 */
+  font-weight: 600; /* 진하게 */
+} /* 모달 헤더 제목 종료 */
+
+.modal-close-btn { /* 우측 엑스 단추 */
+  background: transparent; /* 투명 */
+  border: none; /* 외곽선 없음 */
+  color: var(--text-muted); /* 흐린 그레이 */
+  cursor: pointer; /* 손가락 포인터 */
+  padding: 4px; /* 클릭 공간 */
+  border-radius: 4px; /* 라운드 */
+  transition: all 0.15s ease; /* 전환 효과 */
+  display: flex; /* SVG 수직수평 정렬 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+} /* 모달 닫기 버튼 종료 */
+
+.modal-close-btn:hover { /* 엑스 버튼 호버 */
+  color: var(--text-main); /* 글씨 흰색화 */
+  background: rgba(255, 255, 255, 0.08); /* 회색 아크릴 피드백 */
+} /* 엑스 호버 종료 */
+
+.modal-body { /* 모달 입력 양식 그룹 */
+  padding: 24px; /* 여백 부여 */
+  display: flex; /* 양식들을 수직으로 나열 */
+  flex-direction: column; /* 세로 방향 */
+  gap: 20px; /* 양식간 세로 공간 */
+} /* 모달 바디 종료 */
+
+.time-picker-row { /* 시 분 선택 칸 */
+  display: flex; /* 가로 정렬 */
+  justify-content: center; /* 가로 가운대 정렬 */
+  align-items: center; /* 세로 정렬 */
+  gap: 12px; /* 간격 */
+  margin-bottom: 8px; /* 아래 설정 간의 거리 */
+} /* 시간선택 로우 종료 */
+
+.picker-column { /* 시 또는 분 박스 */
+  display: flex; /* 라벨과 인풋 세로 나열 */
+  flex-direction: column; /* 세로 */
+  align-items: center; /* 중앙 */
+  gap: 6px; /* 공간 */
+} /* 피커 열 종료 */
+
+.picker-column label { /* 라벨 */
+  font-size: 11px; /* 미니멀 */
+  color: var(--text-muted); /* 흐린 그레이 */
+  font-weight: 500; /* 세미볼드 */
+} /* 라벨 종료 */
+
+.picker-column input { /* 입력 칸 */
+  width: 72px; /* 시간용 좀 더 넓은 폭 */
+  height: 56px; /* 시각적으로 안정적인 긴 세로 크기 */
+  font-family: var(--font-display); /* Outfit */
+  font-size: 32px; /* 대형 활자 */
+  font-weight: 700; /* 매우 진함 */
+  text-align: center; /* 가운데 맞춤 */
+  background: rgba(255, 255, 255, 0.05); /* 투명 검정 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 미세 테두리 */
+  border-radius: 8px; /* 라운드 */
+} /* 피커 인풋 종료 */
+
+.picker-column input:focus { /* 피커 포커스 */
+  outline: none; /* 아웃라인 제거 */
+  border-color: var(--accent-primary); /* 강조 시안색 */
+  background: rgba(255, 255, 255, 0.08); /* 연하게 밝아짐 */
+} /* 피커 포커스 종료 */
+
+.picker-colon { /* 가로 정렬 시분 구분선 콜론 */
+  font-size: 36px; /* 시간 크기와 균형을 맞춘 활자 크기 */
+  font-weight: 700; /* 진하게 */
+  color: var(--text-muted); /* 그레이 */
+  margin-top: 18px; /* 상단 라벨 공백만큼 아래로 약간 이격 보정 */
+} /* 피커 콜론 종료 */
+
+.form-group { /* 세로 레이블-인풋 그룹 */
+  display: flex; /* 수직 적재 */
+  flex-direction: column; /* 수직 */
+  gap: 8px; /* 간격 */
+} /* 폼 그룹 종료 */
+
+.form-group label { /* 세로 폼 그룹 라벨 */
+  font-size: 13px; /* 서브라벨 크기 */
+  font-weight: 500; /* 세미 볼드 */
+  color: var(--text-muted); /* 흐리게 */
+} /* 그룹 라벨 종료 */
+
+.form-group input[type="text"] { /* 알람 텍스트 명칭 입력란 */
+  padding: 10px 14px; /* 패딩 */
+  background: rgba(255, 255, 255, 0.05); /* 투명 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 보더 */
+  border-radius: 6px; /* 코너 */
+  font-size: 14px; /* 글꼴크기 */
+} /* 명칭 입력란 종료 */
+
+.form-group input[type="text"]:focus { /* 명칭 포커스 */
+  outline: none; /* 기본 해제 */
+  border-color: var(--accent-primary); /* 테두리 시안 */
+  background: rgba(255, 255, 255, 0.08); /* 밝아짐 */
+} /* 명칭 포커스 종료 */
+
+.weekdays-selector { /* 요일 다중 선택 버튼 컨테이너 */
+  display: flex; /* 가로로 요일들을 정렬 */
+  justify-content: space-between; /* 양 끝 정비례 분할 */
+  gap: 6px; /* 좁은 갭 */
+} /* 요일 컨테이너 종료 */
+
+.day-btn { /* 일~토 동그라미 단추 */
+  width: 38px; /* 단추 너비 */
+  height: 38px; /* 단추 높이 */
+  border-radius: 50%; /* 완전한 구형태 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 미세 선 */
+  background: rgba(255, 255, 255, 0.04); /* 흐린 백그라운드 */
+  font-size: 12px; /* 작게 */
+  font-weight: 600; /* 진하게 */
+  cursor: pointer; /* 포인터 */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 전환 속도 */
+  display: flex; /* 글자를 정확히 원 한가운데 맞추기 위한 플렉스 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+} /* 요일 단추 종료 */
+
+.day-btn:hover { /* 요일 단추 호버 */
+  background: rgba(255, 255, 255, 0.1); /* 조금 밝아짐 */
+  border-color: rgba(255, 255, 255, 0.2); /* 경계선 구체화 */
+} /* 요일 호버 종료 */
+
+.day-btn.active { /* 클릭하여 요일이 활성 상태인 버튼 */
+  background: var(--accent-primary); /* 메인 시안색 */
+  border-color: transparent; /* 선 지움 */
+  color: #0b0e14; /* 대비색(다크)으로 시인성 증가 */
+  box-shadow: 0 4px 10px rgba(96, 205, 255, 0.3); /* 발광 느낌 연출 */
+} /* 활성 요일 단추 종료 */
+
+.form-group-row { /* 레이블과 선택창을 가로 한줄 배치하는 양식 */
+  display: flex; /* 가로 배열 */
+  justify-content: space-between; /* 좌 라벨 우 선택 필드 양 끝 */
+  align-items: center; /* 세로 정렬 */
+} /* 가로 양식 종료 */
+
+.form-group-row label { /* 가로 양식 라벨 */
+  font-size: 13px; /* 중간 */
+  font-weight: 500; /* 진하게 */
+  color: var(--text-muted); /* 흐리게 */
+} /* 가로 라벨 종료 */
+
+.form-group-row select { /* 스누즈/소리 선택용 드롭다운 */
+  padding: 8px 12px; /* 패딩 */
+  background: rgba(255, 255, 255, 0.07); /* 투명 다크 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 보더 */
+  border-radius: 6px; /* 코너 */
+  font-size: 13px; /* 크기 */
+  cursor: pointer; /* 포인터 */
+  outline: none; /* 아웃라인 리셋 */
+} /* 드롭다운 종료 */
+
+.form-group-row select option { /* 드롭다운 내부 아이템들 */
+  background-color: #1e293b; /* 옵션 리스트 뒷배경이 깨끗하게 다크로 렌더링되도록 색상 강제 */
+  color: white; /* 글자 흰색 */
+} /* 드롭다운 옵션 종료 */
+
+.modal-footer { /* 모달 최하단 버튼 공간 */
+  padding: 16px 24px; /* 패딩 */
+  border-top: 1px solid rgba(255, 255, 255, 0.08); /* 위에 가로 구분선 */
+  display: flex; /* 우측 끝으로 몰아넣기 위해 플렉스 */
+  justify-content: flex-end; /* 우측 정렬 */
+  gap: 12px; /* 버튼 사이 폭 */
+} /* 모달 푸터 종료 */
+
+.modal-btn { /* 모달 표준 단추 */
+  padding: 8px 20px; /* 클릭 공간 */
+  border-radius: 6px; /* 코너 */
+  font-size: 13px; /* 크기 */
+  font-weight: 600; /* 진하게 */
+  cursor: pointer; /* 포인터 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 보더 */
+  background: rgba(255, 255, 255, 0.04); /* 기본 반투명 */
+  transition: all 0.2s ease; /* 전환 효과 */
+} /* 모달 단추 종료 */
+
+.modal-btn:hover { /* 모달 기본 단추 호버 */
+  background: rgba(255, 255, 255, 0.12); /* 흐려짐 감소 */
+} /* 기본 단추 호버 종료 */
+
+.modal-btn.primary { /* 저장 등 활성 단추 */
+  background: var(--accent-primary); /* 시안 */
+  border-color: transparent; /* 선 없음 */
+  color: #0b0e14; /* 검정 폰트 */
+} /* 활성 저장 단추 종료 */
+
+.modal-btn.primary:hover { /* 활성 저장 호버 */
+  background: #7adeff; /* 더 밝은 파랑 */
+} /* 저장 호버 종료 */
+
+.alarm-trigger-overlay { /* 알람 작동 시 전체화면 오버레이 */
+  position: fixed; /* 뷰포트 고정 */
+  top: 0; /* 위 */
+  left: 0; /* 좌 */
+  width: 100vw; /* 전체 폭 */
+  height: 100vh; /* 전체 높이 */
+  background: rgba(3, 4, 8, 0.85); /* 모달보다 더욱 어둡게 처리하여 몰입감 증가 */
+  backdrop-filter: blur(20px); /* 강력한 블러 */
+  -webkit-backdrop-filter: blur(20px); /* 호환용 */
+  z-index: 1000; /* 다이얼로그 모달보다 상위에 노출하도록 레이어 최우선 */
+  display: flex; /* 컨텐츠 중앙 배치를 위한 플렉스 */
+  justify-content: center; /* 가로 가운데 */
+  align-items: center; /* 세로 가운데 */
+  opacity: 0; /* 미작동 시 완전 투명 */
+  pointer-events: none; /* 미작동 시 뒤 화면에 클릭 간섭 안 함 */
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* 스무스 페이드 인 */
+} /* 전체 오버레이 종료 */
+
+.alarm-trigger-overlay.active { /* 실제로 알람이 울려서 화면이 켜진 상태 */
+  opacity: 1; /* 투명성 해제 */
+  pointer-events: auto; /* 상호작용 클릭 가동 */
+} /* 활성 오버레이 종료 */
+
+.trigger-card { /* 알림 중심 영역 박스 */
+  display: flex; /* 항목 수직 배치 */
+  flex-direction: column; /* 세로 */
+  align-items: center; /* 가로 중앙 */
+  text-align: center; /* 텍스트 가운대 */
+  gap: 24px; /* 간격 */
+  width: 90%; /* 가로 폭 */
+  max-width: 400px; /* 한계 폭 */
+} /* 알림 박스 종료 */
+
+.alarm-ring-icon-box { /* 벨 아이콘 진동 래퍼 */
+  width: 100px; /* 규격 */
+  height: 100px; /* 규격 */
+  background: rgba(96, 205, 255, 0.12); /* 푸른빛 발광 배경 */
+  border-radius: 50%; /* 완전 동그라미 */
+  display: flex; /* SVG 한가운데 맞춤 */
+  justify-content: center; /* 가로 가운대 */
+  align-items: center; /* 세로 가운대 */
+  border: 1px solid rgba(96, 205, 255, 0.25); /* 테두리 */
+} /* 진동 래퍼 종료 */
+
+.pulsing-bell { /* 펄스 흔들림 벨 아이콘 자체 */
+  color: var(--accent-primary); /* 시안 파랑색 */
+} /* 벨 아이콘 종료 */
+
+.alarm-ring-icon-box.animate-ring { /* 소리 작동 중 벨 아이콘의 애니메이션 클래스 */
+  animation: ring-vibrate 0.15s ease-in-out infinite alternate, ring-pulse 1.5s ease-in-out infinite; /* 진동과 펄스 듀얼 애니메이션 */
+} /* 애니메이션 선언 종료 */
+
+@keyframes ring-vibrate { /* 벨이 좌우로 사정없이 흔들리는 로직 */
+  0% { transform: rotate(-10deg); } /* 왼쪽으로 회전 */
+  100% { transform: rotate(10deg); } /* 오른쪽으로 회전 */
+} /* 흔들림 정의 종료 */
+
+@keyframes ring-pulse { /* 벨 배경이 주기적으로 비대해지는 펄스 로직 */
+  0% { box-shadow: 0 0 0 0 rgba(96, 205, 255, 0.4); } /* 초기 퍼짐 제로 */
+  70% { box-shadow: 0 0 0 20px rgba(96, 205, 255, 0); } /* 20픽셀 퍼진 뒤 완전 투명화 */
+  100% { box-shadow: 0 0 0 0 rgba(96, 205, 255, 0); } /* 투명 유지 리셋 */
+} /* 펄스 정의 종료 */
+
+.trigger-time { /* 알림 창의 대형 알람 시각 */
+  font-family: var(--font-display); /* Outfit */
+  font-size: 56px; /* 특대 */
+  font-weight: 800; /* 매우 진함 */
+  color: white; /* 완전 흰색 */
+} /* 알림 대형시각 종료 */
+
+.trigger-title { /* 울리고 있는 알람의 텍스트 이름 */
+  font-size: 20px; /* 제목 */
+  font-weight: 500; /* 세미 볼드 */
+  color: var(--text-muted); /* 흐린 회색 */
+} /* 텍스트 이름 종료 */
+
+.trigger-actions { /* 알림 창 하단 해제/스누즈 버튼 그룹 */
+  display: flex; /* 가로 배열 */
+  flex-direction: column; /* 세로 배열로 큼직하게 구성하여 수면 중에도 오클릭 방지 */
+  width: 100%; /* 부모 전체 폭 */
+  gap: 12px; /* 간격 */
+} /* 버튼 그룹 종료 */
+
+.trigger-btn { /* 알림 해제/스누즈 버튼 공통 */
+  width: 100%; /* 너비 100% */
+  padding: 16px; /* 타격을 쉽게 하기 위한 두꺼운 패딩 제공 */
+  border-radius: 8px; /* 코너 */
+  font-size: 16px; /* 시인성 확보를 위해 글꼴 크기 상승 */
+  font-weight: 700; /* 매우 진함 */
+  cursor: pointer; /* 포인터 */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* 미세 선 */
+  background: rgba(255, 255, 255, 0.08); /* 기본 버튼 투명 */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 전환 */
+} /* 버튼 공통 종료 */
+
+.trigger-btn.primary { /* 알람 완전히 끄기 버튼 */
+  background: var(--accent-primary); /* 시안 */
+  color: #0b0e14; /* 대조 어두운 텍스트 */
+  border: none; /* 선 제거 */
+} /* 끄기 버튼 종료 */
+
+.trigger-btn.primary:hover { /* 끄기 버튼 호버 */
+  background: #7adeff; /* 더 밝은 하늘 */
+  transform: translateY(-2px); /* 부유 효과 */
+  box-shadow: 0 6px 20px rgba(96, 205, 255, 0.3); /* 화려한 빛 */
+} /* 끄기 버튼 호버 종료 */
+
+.trigger-btn.secondary { /* 스누즈 버튼 */
+  background: rgba(255, 255, 255, 0.05); /* 옅은 투명 */
+} /* 스누즈 버튼 종료 */
+
+.trigger-btn.secondary:hover { /* 스누즈 호버 */
+  background: rgba(255, 255, 255, 0.12); /* 더 밝게 */
+  transform: translateY(-2px); /* 부유 효과 */
+} /* 스누즈 호버 종료 */
+
+::-webkit-scrollbar { /* 스크롤바 디자인 변경 시작 */
+  width: 6px; /* 가로 스크롤 폭 */
+  height: 6px; /* 세로 스크롤 높이 */
+} /* 스크롤바 영역 종료 */
+
+::-webkit-scrollbar-track { /* 스크롤바 레일 배경 */
+  background: transparent; /* 완전 투명 */
+} /* 레일 배경 종료 */
+
+::-webkit-scrollbar-thumb { /* 스크롤바 실제 손잡이 바 */
+  background: rgba(255, 255, 255, 0.15); /* 반투명 백색 */
+  border-radius: 3px; /* 둥글게 */
+} /* 손잡이 바 종료 */
+
+::-webkit-scrollbar-thumb:hover { /* 스크롤바 호버 */
+  background: rgba(255, 255, 255, 0.3); /* 더 진하게 강조 */
+} /* 스크롤바 호버 종료 */
